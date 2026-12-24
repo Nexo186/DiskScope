@@ -4,3 +4,7 @@ dist/
 packages/
 .vs/
 *.user
+
+dist-compressed/
+release-parts/
+release-notes.md
