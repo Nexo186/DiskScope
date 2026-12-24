@@ -7,6 +7,29 @@ No Electron, no browser runtime, no auto-deletion. Ever.
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Windows%20only-blue)
 ![.NET](https://img.shields.io/badge/.NET-10-purple)
+![Release](https://img.shields.io/github/v/release/Nexo186/DiskScope)
+
+## Download
+
+Grab the latest from [Releases](https://github.com/Nexo186/DiskScope/releases):
+**`DiskScope.exe`** — self-contained single file (~49 MB), no .NET install needed.
+Just run it. (SHA-256 for v0.1.0 is listed in the release notes.)
+
+## How to use
+
+1. Pick a drive (`C:\`, `D:\`, …) or click **Browse…** for any folder, then **Scan**.
+2. Progress shows files scanned, size, elapsed time and rate — **Cancel** anytime;
+   a cancelled scan still shows coherent partial results.
+3. Explore the tabs: **Dashboard**, **Storage map** (treemap — click a folder to
+   descend, ← Up to go back, right-click to open in Explorer), **Largest files**,
+   **By type**, **Dev storage**, **History**.
+4. Double-click any row to open its location in Explorer. DiskScope never deletes anything.
+
+Headless mode for scripting:
+
+```powershell
+DiskScope.exe --scan D:\some\folder
+```
 
 ## Features
 
@@ -37,19 +60,27 @@ dotnet build DiskScope.slnx -c Release
 dotnet run --project src\DiskScope
 ```
 
-Self-contained single-file executable:
+Self-contained single-file executable (compressed, ~49 MB — matches the release asset):
 
 ```powershell
 dotnet publish src\DiskScope\DiskScope.csproj -c Release -r win-x64 `
-  --self-contained true -p:PublishSingleFile=true -o dist
+  --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o dist
 ```
 
 ## NuGet
 
-The scanner ships as the `DiskScope.Core` library package:
+The scanner library is packed as **`DiskScope.Core`** (`DiskScope.Core.0.1.0.nupkg`,
+attached to each GitHub release). Publishing to nuget.org is free but needs the
+maintainer's API key:
 
 ```powershell
-dotnet add package DiskScope.Core
+dotnet nuget push packages\DiskScope.Core.0.1.0.nupkg -s https://api.nuget.org/v3/index.json -k <YOUR_KEY>
+```
+
+Until then, reference it locally:
+
+```powershell
+dotnet add package DiskScope.Core --source .\packages
 ```
 
 ```csharp
