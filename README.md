@@ -86,7 +86,7 @@ dotnet add package DiskScope.Core --source .\packages
 ```csharp
 using DiskScope.Core;
 
-var result = DiskScanner.Scan(@"D:\develop");
+var result = DiskScanner.Scan(@"C:\some\folder");
 Console.WriteLine(SizeFormat.Format(result.Root.Size));
 foreach (var f in ScanAnalysis.LargestFiles(result.Root, 10))
     Console.WriteLine($"{SizeFormat.Format(f.Size)}  {f.FullPath}");
